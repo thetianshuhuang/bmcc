@@ -87,6 +87,11 @@ PyObject *pairwise_probability_py(PyObject *Py_UNUSED(self), PyObject *args)
         return NULL;
     }
 
+    if(burn_in < 0) {
+        PyErr_SetString(PyExc_ValueError, "Burn in period must be non-negative.");
+        return NULL;
+    }
+
     int size = PyArray_DIM(hist_py, 1);
     int iterations = PyArray_DIM(hist_py, 0);
     uint16_t *hist = PyArray_DATA(hist_py);
